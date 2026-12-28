@@ -146,10 +146,12 @@ def test_service_factory_injects_fallback_predictor(
     service = create_orchestrated_inference_service(
         fallback_predictor=fallback_predictor,
         fallback_model_name="ann",
+        fallback_confidence_threshold=0.98,
     )
 
     assert service.fallback_predictor is fallback_predictor
     assert service.fallback_model_name == "ann"
+    assert service.fallback_confidence_threshold == 0.98
 
 
 def test_service_factory_defaults_to_no_fallback(
@@ -199,6 +201,7 @@ def test_service_factory_loads_enabled_fallback_config(
         enabled=True,
         model_name="ann",
         model_path=fallback_path,
+        confidence_threshold=0.98,
     )
 
     service = create_orchestrated_inference_service(
@@ -211,6 +214,7 @@ def test_service_factory_loads_enabled_fallback_config(
     assert created_paths[1] == fallback_path
 
     assert service.fallback_model_name == "ann"
+    assert service.fallback_confidence_threshold == 0.98
 
     assert isinstance(
         service.fallback_predictor,
@@ -277,6 +281,7 @@ def test_service_factory_rejects_explicit_and_automatic_fallback(
         enabled=True,
         model_name="ann",
         model_path=fallback_path,
+        confidence_threshold=0.98,
     )
 
     with pytest.raises(

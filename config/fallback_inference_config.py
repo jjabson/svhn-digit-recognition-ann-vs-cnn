@@ -8,6 +8,9 @@ from pathlib import Path
 FALLBACK_ENABLED_ENV = "SVHN_FALLBACK_ENABLED"
 FALLBACK_MODEL_NAME_ENV = "SVHN_FALLBACK_MODEL_NAME"
 FALLBACK_MODEL_PATH_ENV = "SVHN_FALLBACK_MODEL_PATH"
+FALLBACK_CONFIDENCE_THRESHOLD_ENV = (
+    "SVHN_FALLBACK_CONFIDENCE_THRESHOLD"
+)
 
 
 class FallbackInferenceConfigurationError(ValueError):
@@ -19,6 +22,7 @@ class FallbackInferenceConfig:
     enabled: bool
     model_name: str | None = None
     model_path: Path | None = None
+    confidence_threshold: float | None = None
 
     @classmethod
     def from_environment(cls) -> "FallbackInferenceConfig":
@@ -28,6 +32,23 @@ class FallbackInferenceConfig:
             .lower()
             in {"1", "true", "yes", "on"}
         )
+
+        confidence_threshold_value = os.getenv(
+            FALLBACK_CONFIDENCE_THRESHOLD_ENV
+        )
+
+        confidence_threshold = None
+
+        if confidence_threshold_value is not None:
+            try:
+                confidence_threshold = float(
+                    confidence_threshold_value
+                )
+            except ValueError as exc:
+                raise ValueError(
+                    f"{FALLBACK_CONFIDENCE_THRESHOLD_ENV} "
+                    "must be a floating-point number."
+                ) from exc
 
         model_name = os.getenv(
             FALLBACK_MODEL_NAME_ENV
@@ -47,18 +68,28 @@ class FallbackInferenceConfig:
             enabled=enabled,
             model_name=model_name,
             model_path=model_path,
+            confidence_threshold=confidence_threshold,
         )
 
         config.validate()
         return config
 
     def validate(self) -> None:
+        if (
+                self.confidence_threshold is not None
+                and not 0.0 <= self.confidence_threshold <= 1.0
+        ):
+            raise FallbackInferenceConfigurationError(
+                "fallback confidence_threshold must be "
+                "between 0.0 and 1.0."
+            )
+
         if not self.enabled:
             return
 
         if (
-            self.model_name is None
-            or not self.model_name.strip()
+                self.model_name is None
+                or not self.model_name.strip()
         ):
             raise FallbackInferenceConfigurationError(
                 f"{FALLBACK_MODEL_NAME_ENV} is required when "
@@ -81,4 +112,10 @@ class FallbackInferenceConfig:
             raise FallbackInferenceConfigurationError(
                 "Fallback model path must reference a file: "
                 f"{self.model_path}"
+            )
+
+        if self.confidence_threshold is None:
+            raise FallbackInferenceConfigurationError(
+                "Fallback confidence threshold is required "
+                "when fallback inference is enabled."
             )

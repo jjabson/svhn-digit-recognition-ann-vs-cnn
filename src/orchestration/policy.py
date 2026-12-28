@@ -66,6 +66,31 @@ def should_accept_attempt(
 
     return attempt.confidence >= policy.confidence_threshold
 
+
+def should_accept_fallback_attempt(
+    attempt: InferenceAttempt,
+    policy: InferencePolicy,
+) -> bool:
+    """
+    Return True when a fallback inference attempt succeeded
+    and its confidence meets or exceeds the configured
+    fallback threshold.
+    """
+
+    if not attempt.succeeded:
+        return False
+
+    if attempt.confidence is None:
+        return False
+
+    threshold = (
+        policy.fallback_confidence_threshold
+        if policy.fallback_confidence_threshold is not None
+        else policy.confidence_threshold
+    )
+
+    return attempt.confidence >= threshold
+
 def create_fallback_decision(
     primary_attempt: InferenceAttempt,
     fallback_attempt: InferenceAttempt,
@@ -81,7 +106,10 @@ def create_fallback_decision(
     else:
         fallback_reason = "primary_model_failed"
 
-    if should_accept_attempt(fallback_attempt, policy):
+    if should_accept_fallback_attempt(
+            fallback_attempt,
+            policy,
+    ):
         return InferenceDecision(
             selected_model=fallback_attempt.model_name,
             predicted_digit=fallback_attempt.predicted_digit,

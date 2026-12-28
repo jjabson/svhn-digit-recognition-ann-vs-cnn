@@ -24,6 +24,7 @@ def create_orchestrated_inference_service(
     metrics: InferenceMetrics | None = None,
     fallback_predictor: SVHNPredictor | None = None,
     fallback_model_name: str | None = None,
+    fallback_confidence_threshold: float | None = None,
     fallback_config: FallbackInferenceConfig | None = None,
 ) -> OrchestratedInferenceService:
     """
@@ -41,6 +42,8 @@ loaded from an enabled FallbackInferenceConfig.
     predictor = SVHNPredictor()
 
     if fallback_config is not None and fallback_config.enabled:
+        fallback_config.validate()
+
         if fallback_predictor is not None:
             raise ValueError(
                 "fallback_predictor cannot be supplied when "
@@ -49,6 +52,7 @@ loaded from an enabled FallbackInferenceConfig.
 
         assert fallback_config.model_path is not None
         assert fallback_config.model_name is not None
+        assert fallback_config.confidence_threshold is not None
 
         fallback_predictor = SVHNPredictor(
             model_path=fallback_config.model_path,
@@ -56,6 +60,10 @@ loaded from an enabled FallbackInferenceConfig.
 
         fallback_model_name = (
             fallback_config.model_name
+        )
+
+        fallback_confidence_threshold = (
+            fallback_config.confidence_threshold
         )
 
     if config_service is None:
@@ -69,4 +77,7 @@ loaded from an enabled FallbackInferenceConfig.
         metrics=metrics,
         fallback_predictor=fallback_predictor,
         fallback_model_name=fallback_model_name,
+        fallback_confidence_threshold=(
+            fallback_confidence_threshold
+        ),
     )

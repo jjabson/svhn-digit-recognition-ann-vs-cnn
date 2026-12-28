@@ -31,6 +31,7 @@ class OrchestratedInferenceService:
 
     fallback_predictor: SVHNPredictor | None = None
     fallback_model_name: str | None = None
+    fallback_confidence_threshold: float | None = None
 
     def __post_init__(self) -> None:
         fallback_predictor_configured = (
@@ -41,13 +42,21 @@ class OrchestratedInferenceService:
                 self.fallback_model_name is not None
         )
 
-        if (
-                fallback_predictor_configured
-                != fallback_model_configured
-        ):
+        fallback_threshold_configured = (
+                self.fallback_confidence_threshold is not None
+        )
+
+        configured_values = {
+            fallback_predictor_configured,
+            fallback_model_configured,
+            fallback_threshold_configured,
+        }
+
+        if len(configured_values) != 1:
             raise ValueError(
-                "fallback_predictor and fallback_model_name "
-                "must be configured together."
+                "fallback_predictor, fallback_model_name, "
+                "and fallback_confidence_threshold must "
+                "be configured together."
             )
 
     @property
@@ -67,6 +76,9 @@ class OrchestratedInferenceService:
 
         return InferencePolicy(
             confidence_threshold=config.confidence_threshold,
+            fallback_confidence_threshold=(
+                self.fallback_confidence_threshold
+            ),
         )
 
     def get_config(self) -> dict[str, object]:
@@ -96,6 +108,9 @@ class OrchestratedInferenceService:
 
         policy = InferencePolicy(
             confidence_threshold=config.confidence_threshold,
+            fallback_confidence_threshold=(
+                self.fallback_confidence_threshold
+            ),
         )
 
         predict_fn = create_svhn_predict_fn(

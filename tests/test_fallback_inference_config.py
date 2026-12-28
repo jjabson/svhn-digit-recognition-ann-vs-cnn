@@ -4,6 +4,7 @@ from config.fallback_inference_config import (
     FALLBACK_ENABLED_ENV,
     FALLBACK_MODEL_NAME_ENV,
     FALLBACK_MODEL_PATH_ENV,
+    FALLBACK_CONFIDENCE_THRESHOLD_ENV,
     FallbackInferenceConfig,
     FallbackInferenceConfigurationError,
 )
@@ -135,9 +136,94 @@ def test_enabled_fallback_loads_configuration(
         FALLBACK_MODEL_PATH_ENV,
         str(model_path),
     )
+    monkeypatch.setenv(
+        FALLBACK_CONFIDENCE_THRESHOLD_ENV,
+        "0.98",
+    )
 
     config = FallbackInferenceConfig.from_environment()
 
     assert config.enabled is True
     assert config.model_name == "ann"
     assert config.model_path == model_path
+    assert config.confidence_threshold == 0.98
+
+
+def test_enabled_fallback_accepts_confidence_threshold(
+    tmp_path,
+):
+    model_path = tmp_path / "fallback.keras"
+    model_path.write_bytes(b"model")
+
+    config = FallbackInferenceConfig(
+        enabled=True,
+        model_name="cnn_1",
+        model_path=model_path,
+        confidence_threshold=0.98,
+    )
+
+    config.validate()
+
+    assert config.confidence_threshold == 0.98
+
+
+def test_fallback_rejects_invalid_confidence_threshold():
+    config = FallbackInferenceConfig(
+        enabled=False,
+        confidence_threshold=1.01,
+    )
+
+    with pytest.raises(
+        FallbackInferenceConfigurationError,
+        match="fallback confidence_threshold must be between",
+    ):
+        config.validate()
+
+
+def test_enabled_fallback_requires_confidence_threshold(
+    tmp_path,
+):
+    model_path = tmp_path / "fallback.keras"
+    model_path.write_bytes(b"model")
+
+    config = FallbackInferenceConfig(
+        enabled=True,
+        model_name="cnn_1",
+        model_path=model_path,
+    )
+
+    with pytest.raises(
+        FallbackInferenceConfigurationError,
+        match="Fallback confidence threshold is required",
+    ):
+        config.validate()
+
+
+def test_fallback_config_reads_confidence_threshold_from_environment(
+    monkeypatch,
+    tmp_path,
+):
+    model_path = tmp_path / "fallback.keras"
+    model_path.write_bytes(b"model")
+
+    monkeypatch.setenv(
+        "SVHN_FALLBACK_ENABLED",
+        "true",
+    )
+    monkeypatch.setenv(
+        "SVHN_FALLBACK_MODEL_NAME",
+        "cnn_1",
+    )
+    monkeypatch.setenv(
+        "SVHN_FALLBACK_MODEL_PATH",
+        str(model_path),
+    )
+    monkeypatch.setenv(
+        "SVHN_FALLBACK_CONFIDENCE_THRESHOLD",
+        "0.98",
+    )
+
+    config = FallbackInferenceConfig.from_environment()
+
+    assert config.enabled is True
+    assert config.confidence_threshold == 0.98

@@ -301,3 +301,86 @@ def test_marks_prediction_below_confidence_threshold_uncertain():
     assert decision.status == DecisionStatus.UNCERTAIN
     assert decision.predicted_digit == 7
     assert decision.review_required is True
+
+
+def test_fallback_uses_separate_confidence_threshold():
+    policy = InferencePolicy(
+        confidence_threshold=0.90,
+        fallback_confidence_threshold=0.98,
+    )
+
+    primary_attempt = InferenceAttempt(
+        model_name="cnn_2",
+        predicted_digit=3,
+        confidence=0.85,
+        succeeded=True,
+        error_message=None,
+    )
+
+    fallback_attempt = InferenceAttempt(
+        model_name="cnn_1",
+        predicted_digit=3,
+        confidence=0.97,
+        succeeded=True,
+        error_message=None,
+    )
+
+    decision = orchestrate_inference(
+        primary_attempt,
+        policy,
+        fallback_attempt=fallback_attempt,
+    )
+
+    assert decision.status == DecisionStatus.UNCERTAIN
+    assert decision.selected_model == "cnn_1"
+    assert decision.predicted_digit == 3
+    assert decision.confidence == 0.97
+    assert decision.fallback_used is True
+    assert decision.review_required is True
+
+
+def test_fallback_is_accepted_at_fallback_threshold():
+    policy = InferencePolicy(
+        confidence_threshold=0.90,
+        fallback_confidence_threshold=0.98,
+    )
+
+    primary_attempt = InferenceAttempt(
+        model_name="cnn_2",
+        predicted_digit=3,
+        confidence=0.85,
+        succeeded=True,
+        error_message=None,
+    )
+
+    fallback_attempt = InferenceAttempt(
+        model_name="cnn_1",
+        predicted_digit=3,
+        confidence=0.98,
+        succeeded=True,
+        error_message=None,
+    )
+
+    decision = orchestrate_inference(
+        primary_attempt,
+        policy,
+        fallback_attempt=fallback_attempt,
+    )
+
+    assert decision.status == DecisionStatus.ACCEPTED
+    assert decision.selected_model == "cnn_1"
+    assert decision.predicted_digit == 3
+    assert decision.confidence == 0.98
+    assert decision.fallback_used is True
+    assert decision.review_required is False
+
+
+def test_inference_policy_rejects_invalid_fallback_threshold():
+    with pytest.raises(
+        ValueError,
+        match="fallback_confidence_threshold must be between",
+    ):
+        InferencePolicy(
+            confidence_threshold=0.90,
+            fallback_confidence_threshold=1.01,
+        )

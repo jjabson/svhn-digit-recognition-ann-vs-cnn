@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 
@@ -19,13 +20,19 @@ REPORT_DATA_FILE = GENERATED_DIR / "report_data.typ"
 
 DATABASE_FILE = GENERATED_DIR / "ml_framework.db"
 
-RUNTIME_STATE_DATABASE_FILE = GENERATED_DIR / "runtime_state.db"
+RUNTIME_STATE_DIR = PROJECT_ROOT / (
+    os.getenv("SVHN_RUNTIME_STATE_DIR") or GENERATED_DIR
+)
+
+RUNTIME_STATE_DATABASE_FILE = (
+    RUNTIME_STATE_DIR / "runtime_state.db"
+)
 APPROVAL_CHECKPOINT_DATABASE_FILE = (
-    GENERATED_DIR / "approval_checkpoints.db"
+    RUNTIME_STATE_DIR / "approval_checkpoints.db"
 )
 APPROVAL_ARTIFACT_DATABASE_FILE = (
-    GENERATED_DIR / "approval_artifacts.db"
+    RUNTIME_STATE_DIR / "approval_artifacts.db"
 )
 AUDIT_EVENT_DATABASE_FILE = (
-    GENERATED_DIR / "audit_events.db"
+    RUNTIME_STATE_DIR / "audit_events.db"
 )

@@ -44,3 +44,9 @@ generated/runtime_state.db
 generated/approval_checkpoints.db
 generated/approval_artifacts.db
 generated/audit_events.db
+
+# Local agent configuration
+/.codex/
+
+# Generated document outputs
+/output/

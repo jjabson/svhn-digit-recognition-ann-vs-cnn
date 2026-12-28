@@ -376,6 +376,7 @@ def test_service_passes_configured_fallback_to_orchestration(
         config_service=create_config_service(),
         fallback_predictor=fallback_predictor,
         fallback_model_name="ann",
+        fallback_confidence_threshold=0.98,
     )
 
     decision = service.predict(
@@ -401,10 +402,7 @@ def test_service_passes_configured_fallback_to_orchestration(
 def test_service_rejects_fallback_predictor_without_model_name():
     with pytest.raises(
         ValueError,
-        match=(
-            "fallback_predictor and fallback_model_name "
-            "must be configured together"
-        ),
+        match="must be configured together",
     ):
         OrchestratedInferenceService(
             predictor=object(),
@@ -416,10 +414,7 @@ def test_service_rejects_fallback_predictor_without_model_name():
 def test_service_rejects_fallback_model_name_without_predictor():
     with pytest.raises(
         ValueError,
-        match=(
-            "fallback_predictor and fallback_model_name "
-            "must be configured together"
-        ),
+        match="must be configured together",
     ):
         OrchestratedInferenceService(
             predictor=object(),
@@ -449,6 +444,7 @@ def test_service_executes_fallback_for_low_confidence_primary():
         metrics=metrics,
         fallback_predictor=fallback_predictor,
         fallback_model_name="ann",
+        fallback_confidence_threshold=0.98,
     )
 
     decision = service.predict(
@@ -501,6 +497,7 @@ def test_service_does_not_execute_fallback_when_primary_is_accepted():
         metrics=metrics,
         fallback_predictor=FailingIfCalledFallbackPredictor(),
         fallback_model_name="ann",
+        fallback_confidence_threshold=0.98,
     )
 
     decision = service.predict(
@@ -520,3 +517,37 @@ def test_service_does_not_execute_fallback_when_primary_is_accepted():
     assert snapshot.accepted == 1
     assert snapshot.fallback_used_count == 0
     assert snapshot.fallback_rate == 0.0
+
+
+def test_service_policy_includes_fallback_threshold():
+    service = OrchestratedInferenceService(
+        predictor=object(),
+        config_service=InferenceConfigService(
+            InferenceConfig(
+                model_name="cnn",
+                confidence_threshold=0.90,
+            )
+        ),
+        fallback_predictor=object(),
+        fallback_model_name="cnn_1",
+        fallback_confidence_threshold=0.98,
+    )
+
+    assert service.policy.confidence_threshold == 0.90
+    assert (
+        service.policy.fallback_confidence_threshold
+        == 0.98
+    )
+
+
+def test_service_rejects_fallback_without_confidence_threshold():
+    with pytest.raises(
+        ValueError,
+        match="must be configured together",
+    ):
+        OrchestratedInferenceService(
+            predictor=object(),
+            config_service=create_config_service(),
+            fallback_predictor=object(),
+            fallback_model_name="cnn_1",
+        )
