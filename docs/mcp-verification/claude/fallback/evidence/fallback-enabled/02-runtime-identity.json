@@ -1,0 +1,112 @@
+{
+  "snapshots": [
+    {
+      "scenario": "Initial runtime identity",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 66,
+      "result_source_line": 67,
+      "snapshot_id": "R01",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Runtime after primary acceptance",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 122,
+      "result_source_line": 124,
+      "snapshot_id": "R02",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Runtime after fallback acceptance",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 168,
+      "result_source_line": 170,
+      "snapshot_id": "R03",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Repeated runtime check before evaluation",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 179,
+      "result_source_line": 181,
+      "snapshot_id": "R04",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Runtime after both invalid inputs",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 247,
+      "result_source_line": 249,
+      "snapshot_id": "R05",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Final runtime check",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+      "call_source_line": 259,
+      "result_source_line": 261,
+      "snapshot_id": "R06",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+        "pid": 75349,
+        "config_service_id": 4929487184,
+        "approval_graph_id": 4932518160,
+        "approval_checkpointer_id": 4929578256,
+        "confidence_threshold": 0.9
+      }
+    }
+  ]
+}

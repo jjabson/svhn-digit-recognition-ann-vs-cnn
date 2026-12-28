@@ -1,0 +1,51 @@
+{
+  "predictions": [
+    {
+      "scenario": "Primary CNN acceptance",
+      "server_alias": "svhn-fallback",
+      "tool_name": "predict_digit",
+      "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+      "call_source_line": 112,
+      "result_source_line": 113,
+      "sample_image": "sample_images/digit_3_true3.png",
+      "sample_image_source_line": 94,
+      "omitted_argument_fields": [
+        "image_data"
+      ],
+      "response": {
+        "selected_model": "cnn",
+        "predicted_digit": 3,
+        "confidence": 0.9999980926513672,
+        "status": "accepted",
+        "decision_reason": null,
+        "fallback_used": false,
+        "fallback_reason": null,
+        "review_required": false
+      }
+    },
+    {
+      "scenario": "Automatic alternate CNN acceptance after primary_low_confidence",
+      "server_alias": "svhn-fallback",
+      "tool_name": "predict_digit",
+      "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+      "call_source_line": 153,
+      "result_source_line": 159,
+      "sample_image": "sample_images/digit_8_true8.png",
+      "sample_image_source_line": 150,
+      "omitted_argument_fields": [
+        "image_data"
+      ],
+      "response": {
+        "selected_model": "cnn_1",
+        "predicted_digit": 8,
+        "confidence": 0.9999998807907104,
+        "status": "accepted",
+        "decision_reason": null,
+        "fallback_used": true,
+        "fallback_reason": "primary_low_confidence",
+        "review_required": false
+      }
+    }
+  ],
+  "rejected_inputs_file": "06-invalid-input-results.json"
+}

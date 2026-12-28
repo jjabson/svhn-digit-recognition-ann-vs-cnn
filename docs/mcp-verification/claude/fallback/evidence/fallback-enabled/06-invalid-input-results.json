@@ -1,0 +1,45 @@
+{
+  "tests": [
+    {
+      "scenario": "Malformed Base64 rejected",
+      "server_alias": "svhn-fallback",
+      "tool_name": "predict_digit",
+      "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+      "call_source_line": 223,
+      "result_source_line": 224,
+      "arguments": {
+        "image_data": "!!!invalid-base64!!!"
+      },
+      "recorded_tool_result": {
+        "type": "tool_result",
+        "content": "Error executing tool predict_digit: image_data must be valid base64-encoded image data.",
+        "is_error": true,
+        "tool_use_id": "toolu_01S5RefM3r1JkG1AnZz3D5qZ"
+      }
+    },
+    {
+      "scenario": "Valid Base64 containing non-image text rejected",
+      "server_alias": "svhn-fallback",
+      "tool_name": "predict_digit",
+      "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+      "call_source_line": 232,
+      "result_source_line": 233,
+      "arguments": {
+        "image_data": "VGhpcyBpcyBub3QgYSB2YWxpZCBpbWFnZS4="
+      },
+      "recorded_tool_result": {
+        "type": "tool_result",
+        "content": "Error executing tool predict_digit: The uploaded file is not a valid image.",
+        "is_error": true,
+        "tool_use_id": "toolu_01HpfeWwqz5QmX12VLr4sKFF"
+      }
+    }
+  ],
+  "metrics_comparison": {
+    "file": "04-inference-metrics.json",
+    "before_both": "M05",
+    "after_both": "M06",
+    "final": "M07",
+    "between_tests_snapshot_available": false
+  }
+}

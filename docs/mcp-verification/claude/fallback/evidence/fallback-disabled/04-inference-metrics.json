@@ -1,0 +1,46 @@
+{
+  "snapshots": [
+    {
+      "scenario": "Initial baseline before either prediction",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_metrics",
+      "call_source_line": 53,
+      "result_source_line": 62,
+      "snapshot_id": "M01",
+      "arguments": {},
+      "response": {
+        "total_attempts": 0,
+        "accepted": 0,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 0,
+        "fallback_rate": 0,
+        "total_latency_ms": 0,
+        "average_latency_ms": 0,
+        "max_latency_ms": 0
+      }
+    },
+    {
+      "scenario": "Final metrics after both predictions",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_metrics",
+      "call_source_line": 135,
+      "result_source_line": 137,
+      "snapshot_id": "M02",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 1,
+        "uncertain": 1,
+        "failed": 0,
+        "fallback_used_count": 0,
+        "fallback_rate": 0,
+        "total_latency_ms": 259.8827928304672,
+        "average_latency_ms": 129.9413964152336,
+        "max_latency_ms": 222.81612548977137
+      }
+    }
+  ]
+}

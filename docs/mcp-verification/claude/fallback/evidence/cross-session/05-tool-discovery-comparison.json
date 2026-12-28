@@ -1,0 +1,263 @@
+{
+  "historical_discovery": {
+    "A": {
+      "server_alias": "svhn-fallback",
+      "reported_total_user_supplied": 11,
+      "complete_historical_inventory_available": false,
+      "recorded_unique_count": 8,
+      "recorded_unique_tool_names": [
+        "mcp__svhn-fallback__get_inference_config",
+        "mcp__svhn-fallback__get_runtime_debug",
+        "mcp__svhn-fallback__get_inference_metrics",
+        "mcp__svhn-fallback__predict_digit",
+        "mcp__svhn-fallback__get_controlled_action_metrics",
+        "mcp__svhn-fallback__get_model_summary",
+        "mcp__svhn-fallback__get_digit_metrics",
+        "mcp__svhn-fallback__get_evaluation_insights"
+      ],
+      "discovery_records": [
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 26,
+            "timestamp_utc": "2026-12-03T20:56:52.167Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 27,
+            "timestamp_utc": "2026-12-03T20:56:52.190Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__get_inference_config",
+            "max_results": 1
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__get_inference_config"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 62,
+            "timestamp_utc": "2026-12-03T20:57:14.687Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 63,
+            "timestamp_utc": "2026-12-03T20:57:14.713Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__get_runtime_debug",
+            "max_results": 1
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__get_runtime_debug"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 80,
+            "timestamp_utc": "2026-12-03T20:57:52.928Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 81,
+            "timestamp_utc": "2026-12-03T20:57:52.941Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__get_inference_metrics",
+            "max_results": 1
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__get_inference_metrics"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 108,
+            "timestamp_utc": "2026-12-03T21:05:10.169Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 109,
+            "timestamp_utc": "2026-12-03T21:05:10.183Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__predict_digit",
+            "max_results": 1
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__predict_digit"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 136,
+            "timestamp_utc": "2026-12-03T21:12:48.372Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 137,
+            "timestamp_utc": "2026-12-03T21:12:48.383Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__get_controlled_action_metrics",
+            "max_results": 1
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__get_controlled_action_metrics"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 199,
+            "timestamp_utc": "2026-12-03T21:20:50.273Z"
+          },
+          "result_source": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 200,
+            "timestamp_utc": "2026-12-03T21:20:50.291Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-fallback__get_model_summary,mcp__svhn-fallback__get_digit_metrics,mcp__svhn-fallback__get_evaluation_insights",
+            "max_results": 3
+          },
+          "recorded_names": [
+            "mcp__svhn-fallback__get_model_summary",
+            "mcp__svhn-fallback__get_digit_metrics",
+            "mcp__svhn-fallback__get_evaluation_insights"
+          ]
+        }
+      ]
+    },
+    "B": {
+      "server_alias": "svhn-no-fallback",
+      "reported_total_user_supplied": 11,
+      "complete_historical_inventory_available": false,
+      "recorded_unique_count": 5,
+      "recorded_unique_tool_names": [
+        "mcp__svhn-no-fallback__get_inference_config",
+        "mcp__svhn-no-fallback__get_runtime_debug",
+        "mcp__svhn-no-fallback__get_inference_metrics",
+        "mcp__svhn-no-fallback__get_model_summary",
+        "mcp__svhn-no-fallback__predict_digit"
+      ],
+      "discovery_records": [
+        {
+          "call_source": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 36,
+            "timestamp_utc": "2026-12-04T17:29:55.153Z"
+          },
+          "result_source": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 37,
+            "timestamp_utc": "2026-12-04T17:29:55.185Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-no-fallback__get_inference_config,mcp__svhn-no-fallback__get_runtime_debug,mcp__svhn-no-fallback__get_inference_metrics,mcp__svhn-no-fallback__get_model_summary"
+          },
+          "recorded_names": [
+            "mcp__svhn-no-fallback__get_inference_config",
+            "mcp__svhn-no-fallback__get_runtime_debug",
+            "mcp__svhn-no-fallback__get_inference_metrics",
+            "mcp__svhn-no-fallback__get_model_summary"
+          ]
+        },
+        {
+          "call_source": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 82,
+            "timestamp_utc": "2026-12-04T17:47:57.775Z"
+          },
+          "result_source": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 83,
+            "timestamp_utc": "2026-12-04T17:47:57.797Z"
+          },
+          "arguments": {
+            "query": "select:mcp__svhn-no-fallback__predict_digit"
+          },
+          "recorded_names": [
+            "mcp__svhn-no-fallback__predict_digit"
+          ]
+        }
+      ],
+      "duplicate_import_replay_result_lines_omitted": [
+        40,
+        88
+      ]
+    }
+  },
+  "derived_comparison": {
+    "common_unqualified_names": [
+      "get_inference_config",
+      "get_inference_metrics",
+      "get_model_summary",
+      "get_runtime_debug",
+      "predict_digit"
+    ],
+    "a_only_in_observed_searches": [
+      "get_controlled_action_metrics",
+      "get_digit_metrics",
+      "get_evaluation_insights"
+    ],
+    "b_only_in_observed_searches": [],
+    "scope": "Targeted discovery does not establish absence or verify the reported totals of 11 historical tools per session."
+  },
+  "current_repository_implementation": {
+    "source": "mcp_server/server.py",
+    "static_registered_count": 11,
+    "registrations": [
+      {
+        "tool_name": "get_runtime_debug",
+        "decorator_line": 158
+      },
+      {
+        "tool_name": "get_inference_config",
+        "decorator_line": 177
+      },
+      {
+        "tool_name": "get_evaluation_summary",
+        "decorator_line": 193
+      },
+      {
+        "tool_name": "get_evaluation_insights",
+        "decorator_line": 218
+      },
+      {
+        "tool_name": "get_digit_metrics",
+        "decorator_line": 256
+      },
+      {
+        "tool_name": "get_model_summary",
+        "decorator_line": 281
+      },
+      {
+        "tool_name": "predict_digit",
+        "decorator_line": 300
+      },
+      {
+        "tool_name": "set_confidence_threshold",
+        "decorator_line": 344
+      },
+      {
+        "tool_name": "get_confidence_threshold_approval_status",
+        "decorator_line": 407
+      },
+      {
+        "tool_name": "get_inference_metrics",
+        "decorator_line": 488
+      },
+      {
+        "tool_name": "get_controlled_action_metrics",
+        "decorator_line": 517
+      }
+    ],
+    "scope": "Current decorator declarations, not a historical tool inventory."
+  }
+}

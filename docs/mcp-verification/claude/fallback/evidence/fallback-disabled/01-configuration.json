@@ -1,0 +1,52 @@
+{
+  "historical_tool_responses": [
+    {
+      "scenario": "Initial inference configuration",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_inference_config",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_config",
+      "call_source_line": 51,
+      "result_source_line": 56,
+      "arguments": {},
+      "response": {
+        "model_name": "cnn",
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Active inference model architecture summary",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_model_summary",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_model_summary",
+      "call_source_line": 54,
+      "result_source_line": 64,
+      "arguments": {},
+      "response": {
+        "model_name": "sequential",
+        "input_shape": [
+          null,
+          32,
+          32,
+          1
+        ],
+        "output_shape": [
+          null,
+          10
+        ],
+        "total_parameters": 164362,
+        "number_of_layers": 17
+      }
+    }
+  ],
+  "current_repository_corroboration": {
+    "historical_runtime_verification": false,
+    "launcher_source": ".codex/config.toml",
+    "launcher_section": "mcp_servers.svhn-no-fallback.env",
+    "selected_launcher_environment": {
+      "SVHN_FALLBACK_ENABLED": "false"
+    },
+    "primary_default_source": "config/inference_config.py",
+    "primary_default_confidence_threshold": 0.9,
+    "scope": "Current repository launcher and code defaults. The current Claude Code project launcher independently specifies the same disabled flag. The original MCP configuration exposes the primary model and threshold only."
+  }
+}

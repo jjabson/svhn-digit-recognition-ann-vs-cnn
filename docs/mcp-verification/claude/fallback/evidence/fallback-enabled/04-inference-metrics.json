@@ -1,0 +1,151 @@
+{
+  "snapshots": [
+    {
+      "scenario": "Initial baseline before either prediction",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 84,
+      "result_source_line": 85,
+      "snapshot_id": "M01",
+      "arguments": {},
+      "response": {
+        "total_attempts": 0,
+        "accepted": 0,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 0,
+        "fallback_rate": 0,
+        "total_latency_ms": 0,
+        "average_latency_ms": 0,
+        "max_latency_ms": 0
+      }
+    },
+    {
+      "scenario": "After digit 3 primary acceptance",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 121,
+      "result_source_line": 123,
+      "snapshot_id": "M02",
+      "arguments": {},
+      "response": {
+        "total_attempts": 1,
+        "accepted": 1,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 0,
+        "fallback_rate": 0,
+        "total_latency_ms": 279.61137518286705,
+        "average_latency_ms": 279.61137518286705,
+        "max_latency_ms": 279.61137518286705
+      }
+    },
+    {
+      "scenario": "After digit 8 fallback acceptance",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 167,
+      "result_source_line": 169,
+      "snapshot_id": "M03",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 2,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 1,
+        "fallback_rate": 0.5,
+        "total_latency_ms": 340.4570408165455,
+        "average_latency_ms": 170.22852040827274,
+        "max_latency_ms": 279.61137518286705
+      }
+    },
+    {
+      "scenario": "Repeated read before historical evaluation",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 178,
+      "result_source_line": 180,
+      "snapshot_id": "M04",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 2,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 1,
+        "fallback_rate": 0.5,
+        "total_latency_ms": 340.4570408165455,
+        "average_latency_ms": 170.22852040827274,
+        "max_latency_ms": 279.61137518286705
+      }
+    },
+    {
+      "scenario": "Historical evaluation read and last snapshot before both invalid inputs",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 206,
+      "result_source_line": 210,
+      "snapshot_id": "M05",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 2,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 1,
+        "fallback_rate": 0.5,
+        "total_latency_ms": 340.4570408165455,
+        "average_latency_ms": 170.22852040827274,
+        "max_latency_ms": 279.61137518286705
+      }
+    },
+    {
+      "scenario": "First metrics snapshot after both invalid inputs",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 246,
+      "result_source_line": 248,
+      "snapshot_id": "M06",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 2,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 1,
+        "fallback_rate": 0.5,
+        "total_latency_ms": 340.4570408165455,
+        "average_latency_ms": 170.22852040827274,
+        "max_latency_ms": 279.61137518286705
+      }
+    },
+    {
+      "scenario": "Final metrics snapshot",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_metrics",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+      "call_source_line": 258,
+      "result_source_line": 260,
+      "snapshot_id": "M07",
+      "arguments": {},
+      "response": {
+        "total_attempts": 2,
+        "accepted": 2,
+        "uncertain": 0,
+        "failed": 0,
+        "fallback_used_count": 1,
+        "fallback_rate": 0.5,
+        "total_latency_ms": 340.4570408165455,
+        "average_latency_ms": 170.22852040827274,
+        "max_latency_ms": 279.61137518286705
+      }
+    }
+  ]
+}

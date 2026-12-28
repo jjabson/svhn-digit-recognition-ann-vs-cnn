@@ -1,0 +1,67 @@
+{
+  "historical_tool_responses": [
+    {
+      "scenario": "Initial inference configuration",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_config",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_config",
+      "call_source_line": 40,
+      "result_source_line": 41,
+      "arguments": {},
+      "response": {
+        "model_name": "cnn",
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Repeated inference configuration",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_inference_config",
+      "recorded_tool_name": "mcp__svhn-fallback__get_inference_config",
+      "call_source_line": 53,
+      "result_source_line": 54,
+      "arguments": {},
+      "response": {
+        "model_name": "cnn",
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Active inference model architecture summary",
+      "server_alias": "svhn-fallback",
+      "tool_name": "get_model_summary",
+      "recorded_tool_name": "mcp__svhn-fallback__get_model_summary",
+      "call_source_line": 203,
+      "result_source_line": 207,
+      "arguments": {},
+      "response": {
+        "model_name": "sequential",
+        "input_shape": [
+          null,
+          32,
+          32,
+          1
+        ],
+        "output_shape": [
+          null,
+          10
+        ],
+        "total_parameters": 164362,
+        "number_of_layers": 17
+      }
+    }
+  ],
+  "current_repository_corroboration": {
+    "historical_runtime_verification": false,
+    "launcher_source": ".codex/config.toml",
+    "launcher_section": "mcp_servers.svhn-fallback.env",
+    "selected_launcher_environment": {
+      "SVHN_FALLBACK_ENABLED": "true",
+      "SVHN_FALLBACK_MODEL_NAME": "cnn_1",
+      "SVHN_FALLBACK_CONFIDENCE_THRESHOLD": "0.98"
+    },
+    "primary_default_source": "config/inference_config.py",
+    "primary_default_confidence_threshold": 0.9,
+    "scope": "Current on-disk values. The original config and debug tools reported the primary threshold only. The fallback acceptance did not test the separate threshold boundary."
+  }
+}

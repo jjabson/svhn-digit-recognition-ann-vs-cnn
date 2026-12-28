@@ -1,0 +1,40 @@
+{
+  "snapshots": [
+    {
+      "scenario": "Initial runtime identity",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_runtime_debug",
+      "call_source_line": 52,
+      "result_source_line": 59,
+      "snapshot_id": "R01",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "a29ef418-1dd9-48c2-9025-c98aae584589",
+        "pid": 83383,
+        "config_service_id": 4931553744,
+        "approval_graph_id": 4933772816,
+        "approval_checkpointer_id": 4934097680,
+        "confidence_threshold": 0.9
+      }
+    },
+    {
+      "scenario": "Final runtime identity after both predictions",
+      "server_alias": "svhn-no-fallback",
+      "tool_name": "get_runtime_debug",
+      "recorded_tool_name": "mcp__svhn-no-fallback__get_runtime_debug",
+      "call_source_line": 136,
+      "result_source_line": 139,
+      "snapshot_id": "R02",
+      "arguments": {},
+      "response": {
+        "runtime_instance_id": "a29ef418-1dd9-48c2-9025-c98aae584589",
+        "pid": 83383,
+        "config_service_id": 4931553744,
+        "approval_graph_id": 4933772816,
+        "approval_checkpointer_id": 4934097680,
+        "confidence_threshold": 0.9
+      }
+    }
+  ]
+}

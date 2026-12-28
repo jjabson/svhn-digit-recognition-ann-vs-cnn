@@ -1,0 +1,433 @@
+{
+  "schema_version": "1.0",
+  "project": "SVHN Digit Recognition ANN vs CNN",
+  "publication_phase": "5.3D.9.5G.3E.6I.3B.4E.6",
+  "created_at_utc": "2026-12-09T20:25:37Z",
+  "hash_algorithm": "SHA-256",
+  "path_base": "manifest_directory",
+  "screenshot_count": 25,
+  "category_counts": {
+    "fallback-disabled": 6,
+    "fallback-enabled": 19
+  },
+  "classification_counts": {
+    "modified": 3,
+    "unchanged": 22
+  },
+  "original_total_size_bytes": 5132023,
+  "total_size_bytes": 4882690,
+  "size_reduction_bytes": 249333,
+  "approval_record": {
+    "status": "accepted",
+    "acceptance_phase": "I.3B.4E.5",
+    "approved_ids": [
+      "RED-01",
+      "RED-02",
+      "RED-03",
+      "DEV-01",
+      "DEV-02"
+    ],
+    "approved_modified_screenshot_count": 3,
+    "approved_unchanged_screenshot_count": 22
+  },
+  "coordinate_convention": {
+    "origin": "top-left",
+    "units": "pixels",
+    "box_order": [
+      "left",
+      "top",
+      "right",
+      "bottom"
+    ],
+    "right_and_bottom_exclusive": true
+  },
+  "verification_record": {
+    "previously_completed": {
+      "inventory_and_checksum": {
+        "phase": "I.3B.4E.4A",
+        "status": "passed"
+      },
+      "pixel_integrity": {
+        "phase": "I.3B.4E.4B",
+        "status": "passed"
+      },
+      "metadata_and_png_structure": {
+        "phase": "I.3B.4E.4C",
+        "status": "passed"
+      },
+      "visual_inspection": {
+        "phase": "I.3B.4E.4D",
+        "status": "passed"
+      },
+      "controlled_replacement": {
+        "phase": "I.3B.4E.6B",
+        "status": "passed"
+      }
+    },
+    "manifest_generation_checks": {
+      "repository_screenshots_verified": 25,
+      "private_archive_screenshots_verified": 25,
+      "publication_candidates_verified": 25,
+      "unchanged_screenshots_verified": 22,
+      "modified_screenshots_verified": 3,
+      "png_decoding_verified": 25
+    }
+  },
+  "screenshots": [
+    {
+      "relative_path": "fallback-disabled/01-baseline-diagnostics-part-01.png",
+      "category": "fallback-disabled",
+      "classification": "modified",
+      "sha256": "b0f855bcf02b66186815afbec95a4f176955840ff8efb8162a4c1acf573dc439",
+      "size_bytes": 140247,
+      "dimensions": {
+        "width": 1794,
+        "height": 750
+      },
+      "approval_ids": [
+        "RED-03",
+        "DEV-02"
+      ],
+      "transformations": {
+        "crop_box_original": [
+          0,
+          216,
+          1794,
+          966
+        ],
+        "mask_box_original": null,
+        "mask_box_publication": null,
+        "mask_rgba": null,
+        "exif_removed": true,
+        "xmp_removed": true,
+        "icc_profile_preserved": true
+      }
+    },
+    {
+      "relative_path": "fallback-disabled/01-baseline-diagnostics-part-02.png",
+      "category": "fallback-disabled",
+      "classification": "unchanged",
+      "sha256": "bd9206fd1f0c30c578ef6766ca7ccfd9e3cefd130657ba08f737cac3e8fb0a58",
+      "size_bytes": 101206,
+      "dimensions": {
+        "width": 1820,
+        "height": 278
+      }
+    },
+    {
+      "relative_path": "fallback-disabled/02-primary-acceptance-digit-3.png",
+      "category": "fallback-disabled",
+      "classification": "unchanged",
+      "sha256": "ed18d80c426cfedcb379a7055a89355d7045881bbafc95252346e59d229aaf0c",
+      "size_bytes": 209127,
+      "dimensions": {
+        "width": 1822,
+        "height": 651
+      }
+    },
+    {
+      "relative_path": "fallback-disabled/03-primary-abstention-digit-8.png",
+      "category": "fallback-disabled",
+      "classification": "unchanged",
+      "sha256": "1487e5f3da526029ad1c3f7a0b0dbd3c946c10560875b567bd16c9dd66a28c9a",
+      "size_bytes": 277692,
+      "dimensions": {
+        "width": 1812,
+        "height": 864
+      }
+    },
+    {
+      "relative_path": "fallback-disabled/04-final-metrics-and-runtime-part-01.png",
+      "category": "fallback-disabled",
+      "classification": "unchanged",
+      "sha256": "18503677a71b94e336ff9bd511b6216397422b5632454ff1ec11dddadf7b714e",
+      "size_bytes": 175936,
+      "dimensions": {
+        "width": 1817,
+        "height": 846
+      }
+    },
+    {
+      "relative_path": "fallback-disabled/04-final-metrics-and-runtime-part-02.png",
+      "category": "fallback-disabled",
+      "classification": "unchanged",
+      "sha256": "787c83dde5924747f769cd10d4f2990cadc73a38e559d60bf49312042d1f139d",
+      "size_bytes": 237418,
+      "dimensions": {
+        "width": 1814,
+        "height": 848
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/01-inference-configuration-initial.png",
+      "category": "fallback-enabled",
+      "classification": "modified",
+      "sha256": "2275c45432d6c013d78be65c7f98cd6c3207c58ae122bf1fa1ccba33d1dc48b5",
+      "size_bytes": 88537,
+      "dimensions": {
+        "width": 1843,
+        "height": 473
+      },
+      "approval_ids": [
+        "RED-01",
+        "DEV-01",
+        "DEV-02"
+      ],
+      "transformations": {
+        "crop_box_original": [
+          0,
+          146,
+          1843,
+          619
+        ],
+        "mask_box_original": [
+          14,
+          198,
+          335,
+          310
+        ],
+        "mask_box_publication": [
+          14,
+          52,
+          335,
+          164
+        ],
+        "mask_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "exif_removed": true,
+        "xmp_removed": true,
+        "icc_profile_preserved": true
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/02-inference-configuration-recheck.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "58cf4a9ceac4f532035949b8e0c117880c7767d5d9ee9592a6da34d522d842b0",
+      "size_bytes": 105396,
+      "dimensions": {
+        "width": 1814,
+        "height": 356
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/03-runtime-identity-initial.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "608fbcddf9b00cdc4f000c2bc34c93a0c1a339b3283c5afcc24fc965fe9b111e",
+      "size_bytes": 191673,
+      "dimensions": {
+        "width": 1826,
+        "height": 736
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/04-inference-metrics-baseline.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "954b0066796b0277a60e1b8857c6fc640806dd0a78d30f03e4b50de1958c7b85",
+      "size_bytes": 187983,
+      "dimensions": {
+        "width": 1837,
+        "height": 740
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/05-prepare-digit-3-image.png",
+      "category": "fallback-enabled",
+      "classification": "modified",
+      "sha256": "71012445bac47fa9e22ad849d04f96e07b07ef9dc2e7a8727967f385272b220e",
+      "size_bytes": 49913,
+      "dimensions": {
+        "width": 1829,
+        "height": 330
+      },
+      "approval_ids": [
+        "RED-02",
+        "DEV-02"
+      ],
+      "transformations": {
+        "crop_box_original": null,
+        "mask_box_original": [
+          24,
+          118,
+          1818,
+          209
+        ],
+        "mask_box_publication": [
+          24,
+          118,
+          1818,
+          209
+        ],
+        "mask_rgba": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "exif_removed": true,
+        "xmp_removed": true,
+        "icc_profile_preserved": true
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/06-primary-acceptance-digit-3.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "5288b7bfa4760b8e438223b8766ed3fa45f867c03bd054044632c76b4bf3914e",
+      "size_bytes": 136089,
+      "dimensions": {
+        "width": 1619,
+        "height": 561
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/07-metrics-and-runtime-after-digit-3.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "3507013d8dd73caf6382a7ec1a02f87623a134b6112dcd9b689d5bf4f7304e65",
+      "size_bytes": 209801,
+      "dimensions": {
+        "width": 1831,
+        "height": 863
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/08-controlled-action-metrics.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "6280b3886db663b0e8c999204f4868d69c1c21121cd6c923c73b41e101e437ed",
+      "size_bytes": 125375,
+      "dimensions": {
+        "width": 1812,
+        "height": 729
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/09-fallback-recovery-digit-8.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "5d333c9b9039c5463969cd2ca5288686886dcae69ac2beecb49519dcb82cd319",
+      "size_bytes": 261333,
+      "dimensions": {
+        "width": 1817,
+        "height": 865
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/10-metrics-and-runtime-after-digit-8.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "d3dfa16d6316458d3e9de6d887d8e2d78f4c46ce25166183ffbd68f4ac35d2d6",
+      "size_bytes": 289628,
+      "dimensions": {
+        "width": 1860,
+        "height": 1129
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/11-metrics-and-runtime-repeat-check.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "49250d2751d2af7b6eda5d235cdad797a68d376f76fd2530db11cda837236351",
+      "size_bytes": 237883,
+      "dimensions": {
+        "width": 1821,
+        "height": 1085
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/12-evaluation-and-agent-reasoning-part-01.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "2cb1adfe5627de6d846631761e702ab940e668a927d5d25136f5077a0bd5b4f3",
+      "size_bytes": 347296,
+      "dimensions": {
+        "width": 1793,
+        "height": 1109
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/12-evaluation-and-agent-reasoning-part-02.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "ddfb84ffbc72b9e426ef942fa67db4dbba9039238c0f80669be803dce0333170",
+      "size_bytes": 283100,
+      "dimensions": {
+        "width": 1810,
+        "height": 1059
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/12-evaluation-and-agent-reasoning-part-03.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "76cc3896cc1b4a0b4089e1cc3eb34b44628c7f101fa910eadc018fed9c74150c",
+      "size_bytes": 159758,
+      "dimensions": {
+        "width": 1814,
+        "height": 468
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/13-malformed-base64-rejection.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "8434bc5b113422739e757a56ba77c570cdbf2fad2c35710940759afd4037cd92",
+      "size_bytes": 150706,
+      "dimensions": {
+        "width": 1814,
+        "height": 532
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/14-non-image-payload-rejection.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "ace3b15bf86ec1c818d4d1937bf2a1e9b85822b15887be97cd139f8b9f6164a0",
+      "size_bytes": 223882,
+      "dimensions": {
+        "width": 1806,
+        "height": 854
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/15-post-rejection-metrics-and-runtime-part-01.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "1aa6375d5a6bffe568c558b03077e331fa9c421b6df21734d5f79e94e43535fa",
+      "size_bytes": 200931,
+      "dimensions": {
+        "width": 1814,
+        "height": 899
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/15-post-rejection-metrics-and-runtime-part-02.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "a91e963f0bb48d61c76300f4ecca8bc6c3255a339fbfdf0427b9cafbf540cffe",
+      "size_bytes": 278336,
+      "dimensions": {
+        "width": 1798,
+        "height": 868
+      }
+    },
+    {
+      "relative_path": "fallback-enabled/16-final-session-a-recheck-comparison.png",
+      "category": "fallback-enabled",
+      "classification": "unchanged",
+      "sha256": "7fcb9e1627d77b8b6707e58e2f38b4914c540e09932c3b3e4542d0c8cba12d0b",
+      "size_bytes": 213444,
+      "dimensions": {
+        "width": 1429,
+        "height": 939
+      }
+    }
+  ]
+}

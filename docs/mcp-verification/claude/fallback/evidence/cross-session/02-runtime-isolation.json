@@ -1,0 +1,267 @@
+{
+  "sessions": {
+    "A": {
+      "initial": {
+        "scenario": "Initial runtime identity",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_runtime_debug",
+        "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+        "call_source_line": 66,
+        "result_source_line": 67,
+        "snapshot_id": "R01",
+        "arguments": {},
+        "response": {
+          "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+          "pid": 75349,
+          "config_service_id": 4929487184,
+          "approval_graph_id": 4932518160,
+          "approval_checkpointer_id": 4929578256,
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 67,
+            "timestamp_utc": "2026-12-03T20:57:15.407Z"
+          }
+        }
+      },
+      "intermediate": [
+        {
+          "scenario": "Runtime after primary acceptance",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_runtime_debug",
+          "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+          "call_source_line": 122,
+          "result_source_line": 124,
+          "snapshot_id": "R02",
+          "arguments": {},
+          "response": {
+            "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+            "pid": 75349,
+            "config_service_id": 4929487184,
+            "approval_graph_id": 4932518160,
+            "approval_checkpointer_id": 4929578256,
+            "confidence_threshold": 0.9
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 124,
+              "timestamp_utc": "2026-12-03T21:11:02.850Z"
+            }
+          }
+        },
+        {
+          "scenario": "Runtime after fallback acceptance",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_runtime_debug",
+          "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+          "call_source_line": 168,
+          "result_source_line": 170,
+          "snapshot_id": "R03",
+          "arguments": {},
+          "response": {
+            "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+            "pid": 75349,
+            "config_service_id": 4929487184,
+            "approval_graph_id": 4932518160,
+            "approval_checkpointer_id": 4929578256,
+            "confidence_threshold": 0.9
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 170,
+              "timestamp_utc": "2026-12-03T21:14:36.788Z"
+            }
+          }
+        },
+        {
+          "scenario": "Repeated runtime check before evaluation",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_runtime_debug",
+          "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+          "call_source_line": 179,
+          "result_source_line": 181,
+          "snapshot_id": "R04",
+          "arguments": {},
+          "response": {
+            "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+            "pid": 75349,
+            "config_service_id": 4929487184,
+            "approval_graph_id": 4932518160,
+            "approval_checkpointer_id": 4929578256,
+            "confidence_threshold": 0.9
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 181,
+              "timestamp_utc": "2026-12-03T21:20:01.192Z"
+            }
+          }
+        },
+        {
+          "scenario": "Runtime after both invalid inputs",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_runtime_debug",
+          "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+          "call_source_line": 247,
+          "result_source_line": 249,
+          "snapshot_id": "R05",
+          "arguments": {},
+          "response": {
+            "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+            "pid": 75349,
+            "config_service_id": 4929487184,
+            "approval_graph_id": 4932518160,
+            "approval_checkpointer_id": 4929578256,
+            "confidence_threshold": 0.9
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 249,
+              "timestamp_utc": "2026-12-03T21:33:29.039Z"
+            }
+          }
+        }
+      ],
+      "final": {
+        "scenario": "Final runtime check",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_runtime_debug",
+        "recorded_tool_name": "mcp__svhn-fallback__get_runtime_debug",
+        "call_source_line": 259,
+        "result_source_line": 261,
+        "snapshot_id": "R06",
+        "arguments": {},
+        "response": {
+          "runtime_instance_id": "64f41fda-0fd5-4a76-828d-22e50fa2cf01",
+          "pid": 75349,
+          "config_service_id": 4929487184,
+          "approval_graph_id": 4932518160,
+          "approval_checkpointer_id": 4929578256,
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/02-runtime-identity.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 261,
+            "timestamp_utc": "2026-12-04T18:40:54.453Z"
+          }
+        }
+      },
+      "derived_all_diagnostic_fields_stable": true
+    },
+    "B": {
+      "initial": {
+        "scenario": "Initial runtime identity",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_runtime_debug",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_runtime_debug",
+        "call_source_line": 52,
+        "result_source_line": 59,
+        "snapshot_id": "R01",
+        "arguments": {},
+        "response": {
+          "runtime_instance_id": "a29ef418-1dd9-48c2-9025-c98aae584589",
+          "pid": 83383,
+          "config_service_id": 4931553744,
+          "approval_graph_id": 4933772816,
+          "approval_checkpointer_id": 4934097680,
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/02-runtime-identity.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 59,
+            "timestamp_utc": "2026-12-04T17:29:56.890Z"
+          }
+        }
+      },
+      "intermediate": [],
+      "final": {
+        "scenario": "Final runtime identity after both predictions",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_runtime_debug",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_runtime_debug",
+        "call_source_line": 136,
+        "result_source_line": 139,
+        "snapshot_id": "R02",
+        "arguments": {},
+        "response": {
+          "runtime_instance_id": "a29ef418-1dd9-48c2-9025-c98aae584589",
+          "pid": 83383,
+          "config_service_id": 4931553744,
+          "approval_graph_id": 4933772816,
+          "approval_checkpointer_id": 4934097680,
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/02-runtime-identity.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 139,
+            "timestamp_utc": "2026-12-04T18:38:26.772Z"
+          }
+        }
+      },
+      "derived_all_diagnostic_fields_stable": true
+    }
+  },
+  "derived_cross_session_comparison": {
+    "different_fields": [
+      "runtime_instance_id",
+      "pid",
+      "config_service_id",
+      "approval_graph_id",
+      "approval_checkpointer_id"
+    ],
+    "matching_fields": [
+      "confidence_threshold"
+    ],
+    "a_final_recheck_after_b_final_reads": true,
+    "original_timeline": {
+      "b_last_prediction": {
+        "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+        "line": 118,
+        "timestamp_utc": "2026-12-04T17:50:26.799Z"
+      },
+      "b_final_metrics": {
+        "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+        "line": 137,
+        "timestamp_utc": "2026-12-04T18:38:26.760Z"
+      },
+      "b_final_runtime": {
+        "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+        "line": 139,
+        "timestamp_utc": "2026-12-04T18:38:26.772Z"
+      },
+      "a_recheck_prompt": {
+        "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+        "line": 255,
+        "timestamp_utc": "2026-12-04T18:40:53.077Z"
+      },
+      "a_final_metrics": {
+        "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+        "line": 260,
+        "timestamp_utc": "2026-12-04T18:40:54.444Z"
+      },
+      "a_final_runtime": {
+        "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+        "line": 261,
+        "timestamp_utc": "2026-12-04T18:40:54.453Z"
+      }
+    }
+  },
+  "limits": "Instance IDs and PIDs support process separation. The other IDs are process-local diagnostics. No general isolation claim is made for every mutable subsystem, storage, or restart behavior."
+}

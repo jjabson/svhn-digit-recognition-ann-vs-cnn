@@ -1,0 +1,2 @@
+# Preserve PDF publication artifacts as binary files.
+*.pdf binary

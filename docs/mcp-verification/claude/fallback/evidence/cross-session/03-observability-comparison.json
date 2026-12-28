@@ -1,0 +1,428 @@
+{
+  "sessions": {
+    "A": {
+      "initial": {
+        "scenario": "Initial baseline before either prediction",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_inference_metrics",
+        "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+        "call_source_line": 84,
+        "result_source_line": 85,
+        "snapshot_id": "M01",
+        "arguments": {},
+        "response": {
+          "total_attempts": 0,
+          "accepted": 0,
+          "uncertain": 0,
+          "failed": 0,
+          "fallback_used_count": 0,
+          "fallback_rate": 0,
+          "total_latency_ms": 0,
+          "average_latency_ms": 0,
+          "max_latency_ms": 0
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 85,
+            "timestamp_utc": "2026-12-03T20:57:53.848Z"
+          }
+        }
+      },
+      "intermediate": [
+        {
+          "scenario": "After digit 3 primary acceptance",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_inference_metrics",
+          "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+          "call_source_line": 121,
+          "result_source_line": 123,
+          "snapshot_id": "M02",
+          "arguments": {},
+          "response": {
+            "total_attempts": 1,
+            "accepted": 1,
+            "uncertain": 0,
+            "failed": 0,
+            "fallback_used_count": 0,
+            "fallback_rate": 0,
+            "total_latency_ms": 279.61137518286705,
+            "average_latency_ms": 279.61137518286705,
+            "max_latency_ms": 279.61137518286705
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 123,
+              "timestamp_utc": "2026-12-03T21:11:02.840Z"
+            }
+          }
+        },
+        {
+          "scenario": "After digit 8 fallback acceptance",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_inference_metrics",
+          "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+          "call_source_line": 167,
+          "result_source_line": 169,
+          "snapshot_id": "M03",
+          "arguments": {},
+          "response": {
+            "total_attempts": 2,
+            "accepted": 2,
+            "uncertain": 0,
+            "failed": 0,
+            "fallback_used_count": 1,
+            "fallback_rate": 0.5,
+            "total_latency_ms": 340.4570408165455,
+            "average_latency_ms": 170.22852040827274,
+            "max_latency_ms": 279.61137518286705
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 169,
+              "timestamp_utc": "2026-12-03T21:14:36.779Z"
+            }
+          }
+        },
+        {
+          "scenario": "Repeated read before historical evaluation",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_inference_metrics",
+          "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+          "call_source_line": 178,
+          "result_source_line": 180,
+          "snapshot_id": "M04",
+          "arguments": {},
+          "response": {
+            "total_attempts": 2,
+            "accepted": 2,
+            "uncertain": 0,
+            "failed": 0,
+            "fallback_used_count": 1,
+            "fallback_rate": 0.5,
+            "total_latency_ms": 340.4570408165455,
+            "average_latency_ms": 170.22852040827274,
+            "max_latency_ms": 279.61137518286705
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 180,
+              "timestamp_utc": "2026-12-03T21:20:01.183Z"
+            }
+          }
+        },
+        {
+          "scenario": "Historical evaluation read and last snapshot before both invalid inputs",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_inference_metrics",
+          "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+          "call_source_line": 206,
+          "result_source_line": 210,
+          "snapshot_id": "M05",
+          "arguments": {},
+          "response": {
+            "total_attempts": 2,
+            "accepted": 2,
+            "uncertain": 0,
+            "failed": 0,
+            "fallback_used_count": 1,
+            "fallback_rate": 0.5,
+            "total_latency_ms": 340.4570408165455,
+            "average_latency_ms": 170.22852040827274,
+            "max_latency_ms": 279.61137518286705
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 210,
+              "timestamp_utc": "2026-12-03T21:20:52.003Z"
+            }
+          }
+        },
+        {
+          "scenario": "First metrics snapshot after both invalid inputs",
+          "server_alias": "svhn-fallback",
+          "tool_name": "get_inference_metrics",
+          "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+          "call_source_line": 246,
+          "result_source_line": 248,
+          "snapshot_id": "M06",
+          "arguments": {},
+          "response": {
+            "total_attempts": 2,
+            "accepted": 2,
+            "uncertain": 0,
+            "failed": 0,
+            "fallback_used_count": 1,
+            "fallback_rate": 0.5,
+            "total_latency_ms": 340.4570408165455,
+            "average_latency_ms": 170.22852040827274,
+            "max_latency_ms": 279.61137518286705
+          },
+          "source": {
+            "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+            "original_result": {
+              "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+              "line": 248,
+              "timestamp_utc": "2026-12-03T21:33:29.029Z"
+            }
+          }
+        }
+      ],
+      "final": {
+        "scenario": "Final metrics snapshot",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_inference_metrics",
+        "recorded_tool_name": "mcp__svhn-fallback__get_inference_metrics",
+        "call_source_line": 258,
+        "result_source_line": 260,
+        "snapshot_id": "M07",
+        "arguments": {},
+        "response": {
+          "total_attempts": 2,
+          "accepted": 2,
+          "uncertain": 0,
+          "failed": 0,
+          "fallback_used_count": 1,
+          "fallback_rate": 0.5,
+          "total_latency_ms": 340.4570408165455,
+          "average_latency_ms": 170.22852040827274,
+          "max_latency_ms": 279.61137518286705
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/04-inference-metrics.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 260,
+            "timestamp_utc": "2026-12-04T18:40:54.444Z"
+          }
+        }
+      },
+      "derived_checks": [
+        {
+          "snapshot_id": "M01",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0",
+          "derived_mean_ms": "0",
+          "absolute_mean_error_ms": "0",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M02",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0",
+          "derived_mean_ms": "279.61137518286705",
+          "absolute_mean_error_ms": "0E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M03",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0.5",
+          "derived_mean_ms": "170.22852040827275",
+          "absolute_mean_error_ms": "1E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M04",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0.5",
+          "derived_mean_ms": "170.22852040827275",
+          "absolute_mean_error_ms": "1E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M05",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0.5",
+          "derived_mean_ms": "170.22852040827275",
+          "absolute_mean_error_ms": "1E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M06",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0.5",
+          "derived_mean_ms": "170.22852040827275",
+          "absolute_mean_error_ms": "1E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M07",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0.5",
+          "derived_mean_ms": "170.22852040827275",
+          "absolute_mean_error_ms": "1E-14",
+          "mean_tolerance_ms": "0.000000000001"
+        }
+      ],
+      "final_counts_match_recorded_valid_predictions": true
+    },
+    "B": {
+      "initial": {
+        "scenario": "Initial baseline before either prediction",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_inference_metrics",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_metrics",
+        "call_source_line": 53,
+        "result_source_line": 62,
+        "snapshot_id": "M01",
+        "arguments": {},
+        "response": {
+          "total_attempts": 0,
+          "accepted": 0,
+          "uncertain": 0,
+          "failed": 0,
+          "fallback_used_count": 0,
+          "fallback_rate": 0,
+          "total_latency_ms": 0,
+          "average_latency_ms": 0,
+          "max_latency_ms": 0
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/04-inference-metrics.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 62,
+            "timestamp_utc": "2026-12-04T17:29:56.899Z"
+          }
+        }
+      },
+      "intermediate": [],
+      "final": {
+        "scenario": "Final metrics after both predictions",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_inference_metrics",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_metrics",
+        "call_source_line": 135,
+        "result_source_line": 137,
+        "snapshot_id": "M02",
+        "arguments": {},
+        "response": {
+          "total_attempts": 2,
+          "accepted": 1,
+          "uncertain": 1,
+          "failed": 0,
+          "fallback_used_count": 0,
+          "fallback_rate": 0,
+          "total_latency_ms": 259.8827928304672,
+          "average_latency_ms": 129.9413964152336,
+          "max_latency_ms": 222.81612548977137
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/04-inference-metrics.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 137,
+            "timestamp_utc": "2026-12-04T18:38:26.760Z"
+          }
+        }
+      },
+      "derived_checks": [
+        {
+          "snapshot_id": "M01",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0",
+          "derived_mean_ms": "0",
+          "absolute_mean_error_ms": "0",
+          "mean_tolerance_ms": "0.000000000001"
+        },
+        {
+          "snapshot_id": "M02",
+          "checks": {
+            "outcomes_sum_to_attempts": true,
+            "fallback_count_in_range": true,
+            "recorded_rate_matches_count": true,
+            "recorded_mean_matches_total_over_attempts_within_tolerance": true,
+            "latency_bounds_consistent": true
+          },
+          "derived_rate": "0",
+          "derived_mean_ms": "129.9413964152336",
+          "absolute_mean_error_ms": "0E-13",
+          "mean_tolerance_ms": "0.000000000001"
+        }
+      ],
+      "final_counts_match_recorded_valid_predictions": true
+    }
+  },
+  "derived_cross_session_findings": {
+    "session_a_baseline_for_cross_session_comparison": {
+      "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+      "line": 248,
+      "timestamp_utc": "2026-12-03T21:33:29.029Z"
+    },
+    "a_before_b_snapshot_id": "M06",
+    "a_after_b_snapshot_id": "M07",
+    "b_final_metrics": {
+      "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+      "line": 137,
+      "timestamp_utc": "2026-12-04T18:38:26.760Z"
+    },
+    "a_final_metrics": {
+      "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+      "line": 260,
+      "timestamp_utc": "2026-12-04T18:40:54.444Z"
+    },
+    "all_a_fields_unchanged_after_b": true,
+    "a_digit_8_latency_total_delta_ms": "60.84566563367845",
+    "b_total_minus_max_latency_ms": "37.06666734069583",
+    "b_latency_attribution": "No intermediate metrics read identifies which request had the maximum."
+  },
+  "scope": "Process-local counters and inference latency for two selected requests per session. Rates and timings are not production benchmarks."
+}

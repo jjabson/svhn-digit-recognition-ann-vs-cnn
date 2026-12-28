@@ -1,0 +1,213 @@
+{
+  "scenarios": [
+    {
+      "sample_image": "sample_images/digit_3_true3.png",
+      "derived_archived_image_bytes_match": true,
+      "session_a": {
+        "scenario": "Primary CNN acceptance",
+        "server_alias": "svhn-fallback",
+        "tool_name": "predict_digit",
+        "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+        "call_source_line": 112,
+        "result_source_line": 113,
+        "sample_image": "sample_images/digit_3_true3.png",
+        "sample_image_source_line": 94,
+        "omitted_argument_fields": [
+          "image_data"
+        ],
+        "response": {
+          "selected_model": "cnn",
+          "predicted_digit": 3,
+          "confidence": 0.9999980926513672,
+          "status": "accepted",
+          "decision_reason": null,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "review_required": false
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/03-inference-results.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 113,
+            "timestamp_utc": "2026-12-03T21:05:17.445Z"
+          }
+        }
+      },
+      "session_b": {
+        "scenario": "Primary CNN acceptance",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "predict_digit",
+        "recorded_tool_name": "mcp__svhn-no-fallback__predict_digit",
+        "call_source_line": 99,
+        "result_source_line": 100,
+        "sample_image": "sample_images/digit_3_true3.png",
+        "sample_image_source_line": 72,
+        "omitted_argument_fields": [
+          "image_data"
+        ],
+        "response": {
+          "selected_model": "cnn",
+          "predicted_digit": 3,
+          "confidence": 0.9999980926513672,
+          "status": "accepted",
+          "decision_reason": null,
+          "fallback_used": false,
+          "fallback_reason": null,
+          "review_required": false
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/03-inference-results.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 100,
+            "timestamp_utc": "2026-12-04T17:48:10.383Z"
+          }
+        }
+      },
+      "interpretation": "Both primary CNN results accepted digit 3 at the same recorded confidence, with no fallback or review signal."
+    },
+    {
+      "sample_image": "sample_images/digit_8_true8.png",
+      "derived_archived_image_bytes_match": true,
+      "session_a": {
+        "scenario": "Automatic alternate CNN acceptance after primary_low_confidence",
+        "server_alias": "svhn-fallback",
+        "tool_name": "predict_digit",
+        "recorded_tool_name": "mcp__svhn-fallback__predict_digit",
+        "call_source_line": 153,
+        "result_source_line": 159,
+        "sample_image": "sample_images/digit_8_true8.png",
+        "sample_image_source_line": 150,
+        "omitted_argument_fields": [
+          "image_data"
+        ],
+        "response": {
+          "selected_model": "cnn_1",
+          "predicted_digit": 8,
+          "confidence": 0.9999998807907104,
+          "status": "accepted",
+          "decision_reason": null,
+          "fallback_used": true,
+          "fallback_reason": "primary_low_confidence",
+          "review_required": false
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/03-inference-results.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 159,
+            "timestamp_utc": "2026-12-03T21:14:04.430Z"
+          }
+        }
+      },
+      "session_b": {
+        "scenario": "Primary CNN low-confidence abstention",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "predict_digit",
+        "recorded_tool_name": "mcp__svhn-no-fallback__predict_digit",
+        "call_source_line": 117,
+        "result_source_line": 118,
+        "sample_image": "sample_images/digit_8_true8.png",
+        "sample_image_source_line": 108,
+        "omitted_argument_fields": [
+          "image_data"
+        ],
+        "response": {
+          "selected_model": "cnn",
+          "predicted_digit": 8,
+          "confidence": 0.818678081035614,
+          "status": "uncertain",
+          "decision_reason": "low_confidence",
+          "fallback_used": false,
+          "fallback_reason": null,
+          "review_required": true
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/03-inference-results.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 118,
+            "timestamp_utc": "2026-12-04T17:50:26.799Z"
+          }
+        }
+      },
+      "interpretation": "A accepted digit 8 via cnn_1 after primary_low_confidence. B retained candidate digit 8 but abstained with uncertain status and required review. A omits its primary digit and score, so this is evidence of confidence recovery, not correction of a wrong primary classification."
+    }
+  ],
+  "historical_model_summaries": {
+    "A": [
+      {
+        "scenario": "Active inference model architecture summary",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_model_summary",
+        "recorded_tool_name": "mcp__svhn-fallback__get_model_summary",
+        "call_source_line": 203,
+        "result_source_line": 207,
+        "arguments": {},
+        "response": {
+          "model_name": "sequential",
+          "input_shape": [
+            null,
+            32,
+            32,
+            1
+          ],
+          "output_shape": [
+            null,
+            10
+          ],
+          "total_parameters": 164362,
+          "number_of_layers": 17
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/01-configuration.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 207,
+            "timestamp_utc": "2026-12-03T21:20:51.985Z"
+          }
+        }
+      }
+    ],
+    "B": [
+      {
+        "scenario": "Active inference model architecture summary",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_model_summary",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_model_summary",
+        "call_source_line": 54,
+        "result_source_line": 64,
+        "arguments": {},
+        "response": {
+          "model_name": "sequential",
+          "input_shape": [
+            null,
+            32,
+            32,
+            1
+          ],
+          "output_shape": [
+            null,
+            10
+          ],
+          "total_parameters": 164362,
+          "number_of_layers": 17
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/01-configuration.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 64,
+            "timestamp_utc": "2026-12-04T17:29:56.912Z"
+          }
+        }
+      }
+    ]
+  },
+  "limits": [
+    "Identical architecture summaries do not establish identical model weights.",
+    "Per-input confidence is not classification accuracy.",
+    "A review signal does not show that a review occurred."
+  ]
+}

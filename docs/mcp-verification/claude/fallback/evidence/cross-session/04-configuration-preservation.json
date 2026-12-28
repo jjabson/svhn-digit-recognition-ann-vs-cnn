@@ -1,0 +1,98 @@
+{
+  "original_persisted_configuration": {
+    "expected_values_user_supplied_only": {
+      "model_name": "cnn",
+      "confidence_threshold": 0.93,
+      "updated_at": "2026-10-17 17:02:03"
+    },
+    "status": "not_verified",
+    "original_read_only_database_output_available": false,
+    "observed_database_record": null,
+    "gap": "No original read-only database output tied to these sessions was located in the reviewed collections or accessible archive records inspected. Expected values are reference values only. No new database query was executed."
+  },
+  "historical_runtime_configuration": {
+    "A": [
+      {
+        "scenario": "Initial inference configuration",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_inference_config",
+        "recorded_tool_name": "mcp__svhn-fallback__get_inference_config",
+        "call_source_line": 40,
+        "result_source_line": 41,
+        "arguments": {},
+        "response": {
+          "model_name": "cnn",
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/01-configuration.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 41,
+            "timestamp_utc": "2026-12-03T20:56:53.146Z"
+          }
+        }
+      },
+      {
+        "scenario": "Repeated inference configuration",
+        "server_alias": "svhn-fallback",
+        "tool_name": "get_inference_config",
+        "recorded_tool_name": "mcp__svhn-fallback__get_inference_config",
+        "call_source_line": 53,
+        "result_source_line": 54,
+        "arguments": {},
+        "response": {
+          "model_name": "cnn",
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-enabled/01-configuration.json",
+          "original_result": {
+            "session_id": "4f44d127-b4eb-41b7-9f59-5436f60277a7",
+            "line": 54,
+            "timestamp_utc": "2026-12-03T20:56:57.440Z"
+          }
+        }
+      }
+    ],
+    "B": [
+      {
+        "scenario": "Initial inference configuration",
+        "server_alias": "svhn-no-fallback",
+        "tool_name": "get_inference_config",
+        "recorded_tool_name": "mcp__svhn-no-fallback__get_inference_config",
+        "call_source_line": 51,
+        "result_source_line": 56,
+        "arguments": {},
+        "response": {
+          "model_name": "cnn",
+          "confidence_threshold": 0.9
+        },
+        "source": {
+          "reviewed_file": "../fallback-disabled/01-configuration.json",
+          "original_result": {
+            "session_id": "e862f9f7-9f00-47fe-ab68-7448de11c5b6",
+            "line": 56,
+            "timestamp_utc": "2026-12-04T17:29:56.881Z"
+          }
+        }
+      }
+    ]
+  },
+  "current_repository_corroboration": {
+    "source": ".codex/config.toml",
+    "selected_environment": {
+      "A": {
+        "SVHN_FALLBACK_ENABLED": "true",
+        "SVHN_FALLBACK_MODEL_NAME": "cnn_1",
+        "SVHN_FALLBACK_CONFIDENCE_THRESHOLD": "0.98"
+      },
+      "B": {
+        "SVHN_FALLBACK_ENABLED": "false"
+      }
+    },
+    "configured_state_directory_values_differ": true,
+    "state_directory_values_omitted": true,
+    "scope": "Current launcher settings and observed runtime threshold 0.90 do not establish preservation of the separate persisted 0.93 configuration."
+  }
+}
