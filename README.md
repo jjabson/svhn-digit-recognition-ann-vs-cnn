@@ -39,7 +39,7 @@ and controlled software architecture.
 - Automated Typst technical-report generation.
 - Model architecture inspection and automated evaluation intelligence.
 - Dockerized API runtime.
-- **419 passing automated tests** covering preprocessing, inference, orchestration,
+- **458 passing automated tests** covering preprocessing, inference, orchestration,
   reliability, MCP interoperability, controlled actions, HITL approval,
   persistence, restart recovery, API behavior, and real-model integration.
 - Trusted human-in-the-loop authorization for controlled runtime changes,
@@ -56,10 +56,16 @@ and controlled software architecture.
 - Independent security verification confirmed that external MCP consumers can
   request and inspect controlled actions but cannot approve, reject, resume,
   or self-authorize them.
-- optional production fallback-model execution
-- environment-driven fallback model configuration and validation
-- fallback activation for both FastAPI and MCP serving runtimes
-- fail-safe startup cleanup for FastAPI runtime initialization
+- Optional production fallback-model execution with independent confidence
+  thresholds for primary and fallback models.
+- Environment-driven fallback configuration and validation for FastAPI and MCP.
+- Fail-safe startup cleanup for FastAPI runtime initialization.
+- Independent Claude Code fallback verification, corroborated by 21 real-model
+  service, REST API, and MCP integration tests.
+- Published verification evidence and reports with SHA-256 integrity checks.
+- Historical model artifact provenance reconciled across session archives, Git
+  history, filesystem metadata, and current artifact fingerprints, with explicit
+  historical reproducibility limitations.
 
 ---
 
@@ -251,6 +257,29 @@ risk, coverage, and review-cost requirements of the serving environment.
 
 ---
 
+## Production Fallback Inference
+
+Optional fallback inference uses the primary `cnn` model and a separately
+configured fallback model. The verified fallback configuration uses `cnn_1`
+with an independent confidence threshold of `0.98`, alongside the primary
+threshold of `0.90`.
+
+The policy supports recovery from primary model failure or low confidence.
+An accepted primary prediction bypasses fallback. When fallback is disabled,
+a usable low-confidence primary prediction remains uncertain and requires review.
+Invalid caller input is rejected rather than treated as a fallback trigger.
+
+The verified model artifacts are `models/svhn_cnn.keras` (primary) and
+`models/svhn_cnn_1.keras` (fallback). The saved ANN artifacts
+`models/svhn_ann_1.keras` and `models/svhn_ann_2.keras` are available for future
+candidate evaluation; they are not qualified production fallback models.
+
+Fallback configuration is environment-driven and validated at startup.
+The `0.98` fallback threshold is a verified test operating point, not a claim
+of optimal calibration or the effective threshold in the historical sessions.
+
+---
+
 ## Failure Boundaries
 
 The system distinguishes invalid caller input from actual model failures.
@@ -308,7 +337,7 @@ InferenceConfigStore
       └── no persisted config ───────► use default 0.90
 ```
 
-Approved configuration changes are persisted to:
+By default, approved configuration changes are persisted to:
 
 ```text
 generated/runtime_state.db
@@ -330,6 +359,16 @@ runtime state.
 Process-restart verification confirmed that an approved threshold change
 survives termination of the MCP Python process and is restored by the newly
 created runtime.
+
+---
+
+### Runtime isolation
+
+`SVHN_RUNTIME_STATE_DIR` optionally relocates runtime configuration, approval
+checkpoints, approval artifacts, and audit-event databases. The default remains
+`generated/`; the main evaluation database is not relocated by this setting.
+Dedicated MCP subprocess tests verify separate runtime databases, independent
+initial metrics, and isolation of persisted confidence thresholds.
 
 ---
 
@@ -815,11 +854,15 @@ Run the complete suite with:
 python -m pytest -v
 ```
 
-Current milestone:
+Verified implementation baseline (December 28, 2026 publication):
 
 ```text
-274 passed
+458 passed
 ```
+
+The full regression includes 21 real-model fallback integration tests
+(5 service, 8 REST API, 8 MCP) and 3 dedicated MCP runtime isolation tests.
+These are subsets of the full suite, not additional unique tests.
 
 Both supported pytest invocation styles are verified:
 
@@ -867,7 +910,11 @@ Coverage includes:
 - cross-process runtime configuration synchronization;
 - n8n direct no-code MCP interoperability;
 - n8n AI-agent MCP interoperability;
-- Streamable HTTP MCP transport.
+- Streamable HTTP MCP transport;
+- independent fallback confidence thresholds and configuration validation;
+- real-model fallback-enabled and fallback-disabled serving behavior;
+- invalid-input rejection without inference metric mutation;
+- isolated MCP runtime state and persisted configuration.
 
 A real-model integration test exercises the path:
 
@@ -1329,6 +1376,166 @@ changes.
 
 ---
 
+## Independent MCP Fallback Verification
+
+Separate Claude Code sessions independently exercised fallback-enabled and
+fallback-disabled inference. The historical observations were subsequently
+reconciled with current decision-policy verification and automated real-model
+integration tests.
+
+| Historical scenario | Selected model | Predicted digit | Decision | Fallback used | Review required |
+|---|---|---:|---|---|---|
+| Enabled, digit 3 | `cnn` | 3 | Accepted | No | No |
+| Enabled, digit 8 | `cnn_1` | 8 | Accepted | Yes | No |
+| Disabled, digit 3 | `cnn` | 3 | Accepted | No | No |
+| Disabled, digit 8 | `cnn` | 8 | Uncertain | No | Yes |
+
+All four historical decision patterns are corroborated by current integration
+coverage. The current tests verify model selection, confidence boundaries,
+decision status, fallback provenance, review requirements, and observability
+within their tested scenarios.
+
+### Published evidence
+
+- [Fallback-enabled verification report](docs/mcp-verification/claude/fallback/reports/SVHN-MCP-Fallback-Enabled-Verification-Report.pdf)
+- [Fallback-disabled verification report](docs/mcp-verification/claude/fallback/reports/SVHN-MCP-Fallback-Disabled-Verification-Report.pdf)
+- [Fallback-enabled evidence](docs/mcp-verification/claude/fallback/evidence/fallback-enabled/README.md)
+- [Fallback-disabled evidence](docs/mcp-verification/claude/fallback/evidence/fallback-disabled/README.md)
+- [Cross-session evidence](docs/mcp-verification/claude/fallback/evidence/cross-session/README.md)
+- [Screenshot publication manifest](docs/mcp-verification/claude/fallback/screenshots/publication-manifest.json)
+
+The accepted publication inventory contains 47 artifacts: 25 screenshots,
+19 structured evidence/documentation files, one manifest, and two PDF reports.
+
+### Semantic fallback verification milestone
+
+**Status: COMPLETE — PASS WITH LIMITATION (December 30, 2026).**
+
+| Verification activity | Status |
+|---|---|
+| Historical decision reconciliation | Complete |
+| Primary acceptance and threshold boundaries | Complete |
+| Fallback acceptance and uncertainty | Complete |
+| Model failure and exception semantics | Complete |
+| Decision reasons and human review | Complete |
+| Historical-to-current reconciliation | Complete |
+| Evidence integrity and final assessment | Complete |
+
+The verified implementation and evidence publication baseline is commit
+[`dd1847b`](https://github.com/jjabson/svhn-digit-recognition-ann-vs-cnn/commit/dd1847b804ddaeb8b6ed8a98d901db59e0dfa4da).
+On December 29, 2026, all 15 protected committed files (10 source files and
+5 historical evidence files, totaling 55,899 bytes) matched their accepted
+SHA-256 fingerprints and sizes. The full regression baseline is 458 passing
+tests, including the 21 real-model fallback integration tests.
+
+The conclusion is behavioral compatibility within the verified scope, not
+historical source or model-weight identity, exact confidence equality, or
+proof of general production reliability. The historical effective fallback
+threshold and the enabled-session primary digit 8 prediction and confidence
+remain unknown. A review-required decision does not establish completion of
+human review. The separate historical model artifact identity investigation
+is complete, as documented below.
+
+---
+
+## Historical Model Artifact Identity Verification
+
+**Status: COMPLETE — PASS WITH LIMITATION (December 30, 2026).**
+
+The investigation distinguishes four levels of model identity evidence:
+
+| Evidence level | Assessment |
+|---|---|
+| Historical logical model identity | Established for `cnn` and `cnn_1` |
+| Historical-to-current behavioral compatibility | Verified for all four observed scenarios |
+| Current published artifact integrity | Verified against accepted SHA-256 fingerprints |
+| Exact historical runtime artifact byte identity | Not established |
+
+### Published model artifact inventory
+
+The following fingerprints were verified against the published implementation
+baseline `dd1847b`. They identify serialized artifacts, not historical runtime
+model weights or model accuracy.
+
+| Artifact | Bytes | Role |
+|---|---:|---|
+| `models/svhn_cnn.keras` | 2,043,815 | Verified primary |
+| `models/svhn_cnn_1.keras` | 3,249,670 | Verified fallback |
+| `models/svhn_ann_1.keras` | 841,664 | Future candidate |
+| `models/svhn_ann_2.keras` | 3,770,998 | Future candidate |
+| **Total** | **9,906,147** | |
+
+SHA-256 fingerprints:
+
+```text
+db7cce728c8835fca4b8990cb8ff55fba11f2cfa2bc0b0c218247a41832704bc  models/svhn_cnn.keras
+88ac7c1ec23daba98460f1af99c6183163a7ad9a5d4853d2977bb6d6c9efe6d2  models/svhn_cnn_1.keras
+89d8bc41c45f887a2869f633b7bc86ac3de748b3fd83f65cc4da62a36a996fe1  models/svhn_ann_1.keras
+1ef0aebc73005068719292c26fcf2473c999579172480ea385820a128068bfea  models/svhn_ann_2.keras
+```
+
+Only the two CNN artifacts are within the historical inference identity scope.
+The ANN artifacts are not qualified production fallback models.
+
+### Historical provenance reconciliation
+
+| Evidence | Primary CNN | Fallback CNN |
+|---|---|---|
+| Recorded filesystem creation and modification date | August 6, 2026 | November 23, 2026 |
+| First addition in inspected Git path history | August 6, 2026 (`e803789b`) | December 28, 2026 (`5744138`) |
+| Git status in both historical session snapshots | No matching status entry | Untracked (`??`) |
+| Historical runtime artifact fingerprint | Not discovered | Not discovered |
+| Exact historical runtime byte identity | Not established | Not established |
+
+The primary CNN has stronger version-controlled provenance predating the
+historical verification sessions. The fallback CNN was recorded as untracked
+in both historical Git status snapshots and was committed subsequently.
+Current filesystem timestamps are consistent with both artifacts predating
+those sessions, but timestamps do not prove historical byte identity.
+
+Two original private Claude Code session archives were inspected using targeted,
+read-only searches. Their combined inventory comprised 434 JSON records and
+1,077,944 bytes. Archive fingerprints were checked before and after inspection
+against the December 30 investigation baseline, not a contemporaneous session
+creation fingerprint. Targeted local searches found no separate historical
+fallback artifact copy. The private archives are not part of the published
+evidence inventory.
+
+### Final verification accounting
+
+| Responsibility | Accepted result |
+|---|---|
+| Milestone activities | 3/3 complete |
+| Historical investigation activities | 6/6 assessed |
+| Model artifact identity acceptance objectives | 8/8 assessed (4 PASS, 4 PASS WITH LIMITATION) |
+| Published model fingerprints | 4/4 previously verified |
+| Preserved historical provenance limitation entries | 8 |
+| Known blocking discrepancies within scope | 0 |
+
+These are analytical and provenance verification results, not additional
+regression tests. Current behavioral compatibility is supported by the
+previously accepted 21 real-model integration tests within the 458-test suite.
+
+### Conclusion and limitations
+
+Historical session evidence, Git history and filesystem metadata provide
+mutually consistent supporting evidence of artifact continuity. Exact
+historical runtime model byte identity remains unestablished for both CNNs.
+The historical runtime Git commit was not established, and no contemporaneous
+model fingerprint or equivalent trusted artifact-to-runtime binding was found.
+The fallback artifact's historical untracked status limits recovery through
+the inspected Git history. No separate historical fallback copy was discovered,
+and the searches were targeted rather than exhaustive.
+
+These limitations qualify retrospective cryptographic reproducibility; they
+do not invalidate the verified current artifact integrity, behavioral
+compatibility or regression results. No known blocking discrepancy was
+identified within the approved scope. Runtime capture of artifact fingerprints,
+effective configuration and implementation identity is a future design
+consideration, not an implemented capability of this baseline.
+
+---
+
 ## Docker
 
 Build the service:
@@ -1360,6 +1567,7 @@ The container launches the FastAPI application through Uvicorn on port
 ├── config/
 │   ├── approval_artifact_store.py    # Persistent trusted approval artifacts
 │   ├── approval_checkpoint.py        # Durable LangGraph checkpointer
+│   ├── fallback_inference_config.py  # Optional fallback configuration
 │   ├── inference_config.py           # Typed inference configuration
 │   ├── inference_config_service.py   # Cross-process runtime configuration service
 │   ├── inference_config_store.py     # Persistent runtime configuration
@@ -1387,6 +1595,7 @@ The container launches the FastAPI application through Uvicorn on port
 ├── docs/
 │   └── mcp-verification/
 │       ├── claude/
+│       │   └── fallback/             # Published evidence, screenshots, reports
 │       ├── vscode/
 │       └── n8n/
 │           ├── README.md
@@ -1550,29 +1759,49 @@ Several design rules guide the evolution of the project:
 - `api` and `tools` included in setuptools package discovery
 - PyCharm project interpreter aligned with repository `.venv`
 - both `pytest` and `python -m pytest` verified
-- **419 passing automated tests**
-- - optional production fallback-model execution
-- environment-driven fallback model configuration and validation
-- fallback activation for both FastAPI and MCP serving runtimes
+- **458 passing automated tests**
+
+### Completed — Production Fallback & Semantic Verification
+
+- optional production fallback-model execution in FastAPI and MCP
+- independently configured fallback confidence threshold
+- trained CNN fallback artifact and real-model integration verification
+- isolated runtime-state directories and MCP runtime isolation tests
 - fail-safe startup cleanup for FastAPI runtime initialization
+- independent Claude Code fallback-enabled and fallback-disabled verification
+- published evidence, screenshot manifest, and verification reports
+- historical-to-current semantic reconciliation and protected baseline integrity
+- semantic fallback verification (7/7 activities; PASS WITH LIMITATION)
 
-### Next — Production Hardening
+### Completed — Historical Model Artifact Identity
 
-- continue strengthening production authentication and authorization boundaries
-- expand durable audit/event history
-- deepen inference decision and operational audit records
-- add and validate a production-trained secondary fallback model artifact
-- strengthen multi-process/runtime coordination
+- original session archive discovery, integrity checks, and targeted provenance inspection
+- historical Git status, artifact history, and filesystem chronology reconciliation
+- current published model inventory and fingerprint reconciliation
+- historical model artifact identity assessment (8/8 objectives; PASS WITH LIMITATION)
 
+### Final Documentation & Publication
 
-### Future
+- technical verification milestones complete within their accepted scope
+- final closure reconciliation identified no additional outstanding technical
+  obligation in the recovered requirements; an exhaustive original closure
+  specification was not recovered
+- final documentation review, integrity verification, and publication remain
+  the closure activities; the implementation baseline remains `dd1847b`
 
-- expanded durable approval/audit event history
-- deeper inference decision/audit records
-- production fallback-model execution
+### Deferred — Future Enhancements
+
+A feature freeze remains in effect through final documentation and publication.
+Future enhancements are deferred until after
+the planned GenAI project:
+
+- evaluation and qualification of additional ANN/CNN fallback candidates
+- multi-stage fallback orchestration
+- expanded durable approval/audit event history and inference decision records
 - additional controlled runtime actions
 - stronger multi-process/runtime coordination
 - production-grade authentication and authorization boundaries
+- runtime artifact fingerprint and effective configuration provenance capture
 
 Future capabilities are intentionally listed as roadmap items rather than
 represented as currently implemented functionality.
@@ -1615,10 +1844,18 @@ Durable Runtime Configuration
 Persistent Workflow Checkpoints
     ↓
 Process-Restart Recovery
+    ↓
+Production Fallback Inference
+    ↓
+Independent Fallback Verification
+    ↓
+Published Evidence & Integrity Verification
+    ↓
+Historical Model Artifact Identity Verification
 ```
 The project therefore extends beyond model training into serving,
-interoperability, reliability, controlled automation, and durable
-human-in-the-loop ML-system operation.
+interoperability, reliability, controlled automation, durable
+human-in-the-loop ML-system operation, and historical artifact provenance.
 
 ---
 
